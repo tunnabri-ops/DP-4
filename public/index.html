@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DP-4 — picture + depth → orbitable 3D scene</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>DP-4</h1>
+    <p>Turn a picture — plus a depth map, if you have one — into an orbitable 3D scene. Everything runs in your browser; nothing is uploaded.</p>
+  </div>
+  <button id="demoBtn" type="button">Load demo scene</button>
+</header>
+
+<main>
+  <section class="panel" aria-label="Controls">
+    <label>Picture (PNG / JPG / WebP…)
+      <input id="pictureInput" type="file" accept="image/*">
+    </label>
+    <label>Depth map (optional, bright = near)
+      <input id="depthInput" type="file" accept="image/*">
+    </label>
+    <label>Depth estimate when no map
+      <select id="estimateMode">
+        <option value="blend" selected>Blend (horizon + light + focus)</option>
+        <option value="horizon">Horizon (low in frame = near)</option>
+        <option value="luminance">Luminance (bright = near)</option>
+        <option value="focus">Focus (centre = near)</option>
+      </select>
+    </label>
+    <label>Depth strength <span id="scaleVal">0.60</span>
+      <input id="depthScale" type="range" min="0" max="1.6" step="0.02" value="0.6">
+    </label>
+    <label>Point density
+      <select id="stride">
+        <option value="1">Full</option>
+        <option value="2" selected>Half</option>
+        <option value="3">Third</option>
+        <option value="4">Quarter</option>
+      </select>
+    </label>
+    <label class="check"><input id="invert" type="checkbox"> Invert depth (dark = near)</label>
+    <label class="check"><input id="spin" type="checkbox" checked> Slow auto-orbit</label>
+    <div class="downloads">
+      <button data-dl="html" type="button">Download HTML</button>
+      <button data-dl="ply" type="button">PLY</button>
+      <button data-dl="obj" type="button">OBJ</button>
+      <button data-dl="json" type="button">JSON</button>
+    </div>
+    <p id="status" role="status">Demo scene loaded — drag to orbit, scroll to zoom.</p>
+    <p class="note">No depth map? DP-4 estimates one with photographic heuristics (bright, low, central = nearer). That is a pleasing parallax effect, not measured geometry — for accuracy, feed in a depth map from any depth model.</p>
+  </section>
+  <section class="stage">
+    <canvas id="view" aria-label="3D scene preview"></canvas>
+  </section>
+</main>
+<script src="../src/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
