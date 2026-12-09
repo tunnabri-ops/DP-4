@@ -1,0 +1,6 @@
+node_modules/
+scene.html
+*.ply
+*.obj
+!examples/
+.DS_Store

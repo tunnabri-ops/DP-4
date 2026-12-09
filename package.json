@@ -1,0 +1,27 @@
+{
+  "bin": {
+    "dp4": "src/cli.js"
+  },
+  "description": "Picture + depth map -> orbitable 3D scene. Zero dependencies: web studio, CLI, PLY/OBJ/HTML export, MCP server.",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "depth-map",
+    "point-cloud",
+    "3d",
+    "parallax",
+    "ply",
+    "obj",
+    "mcp"
+  ],
+  "license": "MIT",
+  "main": "src/core.js",
+  "name": "dp-4",
+  "scripts": {
+    "demo": "node src/cli.js demo --out scene.html",
+    "serve": "node src/cli.js serve",
+    "test": "node --test"
+  },
+  "version": "1.0.0"
+}
